@@ -16,21 +16,31 @@ export const site = {
   name: "Raymond Zou",
   copyrightYear: 2026,
   headshot: "/images/headshot.jpg",
-  major: "Computer Science, Math",
-  school: "Northwestern University",
-  year: "Junior",
   tagline:
     "I build software the way you'd do a proof: carefully, one step at a time, and with a lot of erasing.",
   bio: [
-    "I'm a computer science student who likes the space where math turns into running code: compilers, distributed systems, graphics, and anything with a nice invariant.",
-    "Right now I'm interested in programming languages and making fast software that's easy to reason about.",
+    "I'm a junior at Northwestern University studying Computer Science and Mathematics. I like the space where math turns into running code: systems, real-time collaboration, audio, and anything with a nice invariant.",
+    "Lately I've been building music-tech tools, from a browser-based DAW for classrooms to a DJ set planner that routes tracks with Dijkstra's algorithm.",
   ],
-  skills: ["TypeScript", "Python", "Rust", "Go", "C++", "React", "Next.js", "PostgreSQL", "Linux", "PyTorch"],
   timeline: [
-    { year: "2023", title: "Started B.S. in Computer Science", place: "Northwestern University" },
-    { year: "2024", title: "Teaching Assistant, Data Structures", place: "Northwestern University" },
-    { year: "2025", title: "Software Engineering Intern", place: "Some Company" },
-    { year: "2026", title: "Undergraduate Researcher", place: "PL Research Lab" },
+    {
+      year: "2026",
+      title: "Software Engineer",
+      place: "TunePad",
+      detail: "Real-time collaboration and DAW features for an NSF-funded music education platform.",
+    },
+    {
+      year: "2026",
+      title: "Teaching Assistant, Computer Systems",
+      place: "Northwestern Department of Computer Science",
+      detail: "Office hours, grading, and mentoring 100+ students in systems programming and memory management.",
+    },
+    {
+      year: "2023",
+      title: "Computational Neuroscience Researcher",
+      place: "UC Santa Barbara",
+      detail: "Classified neurons from depth-electrode recordings with a linear SVM at 76.2% accuracy.",
+    },
   ],
   life: {
     intro:
@@ -60,8 +70,8 @@ export const site = {
   },
   links: [
     { label: "GitHub", href: "https://github.com/ZouDynasty" },
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "Email", href: "mailto:hello@example.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/rzou06/" },
+    { label: "Email", href: "mailto:raymondzou6@gmail.com" },
     { label: "Resume", href: "#" },
   ],
   projects: [
