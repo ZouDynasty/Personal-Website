@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR from "swr";
+import { ChessModeIcon } from "./chess-icons";
 import { StickyNote } from "./sticky-note";
 
 type ChessData = {
@@ -44,7 +45,10 @@ export function ChessRatings() {
               delay={0.15 + i * 0.1}
               className="flex size-22 flex-col items-center justify-center gap-0.5 text-center sm:size-32"
             >
-              <dt className="text-xs font-bold uppercase tracking-widest">{r.label}</dt>
+              <dt className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest">
+                <ChessModeIcon mode={r.label} className="size-3.5 shrink-0 sm:size-4" />
+                {r.label}
+              </dt>
               <dd className="text-2xl font-bold tabular-nums sm:text-3xl">
                 {r.current ?? <span className="inline-block h-8 w-16 animate-pulse rounded bg-ink/15" />}
               </dd>

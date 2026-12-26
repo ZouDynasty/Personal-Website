@@ -57,7 +57,7 @@ export const site = {
       {
         title: "DJing",
         detail:
-          "I DJ at a lot of functions, reading the room and finding transitions that just click. I also run a DJ TikTok with Ethan.",
+          "Catch me behind the decks at functions, reading the room and chasing transitions that just click. Ethan and I also run a DJ TikTok with over 15k followers:",
       },
       {
         title: "Chess",
@@ -71,8 +71,6 @@ export const site = {
     tiktok: {
       handle: "rayandethan",
       href: "https://tiktok.com/@rayandethan",
-      followers: "15k+",
-      likes: "2M+",
     },
     tracks: [] as Track[],
   },
