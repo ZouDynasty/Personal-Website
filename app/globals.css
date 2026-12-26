@@ -10,6 +10,9 @@
   --tab-about: color-mix(in oklab, var(--redline) 28%, var(--paper));
   --tab-life: color-mix(in oklab, var(--pencil) 38%, var(--paper));
   --tab-projects: color-mix(in oklab, var(--redline) 14%, color-mix(in oklab, var(--pencil) 22%, var(--paper)));
+  --note-yellow: color-mix(in oklab, var(--pencil) 45%, var(--paper));
+  --note-peach: color-mix(in oklab, var(--redline) 22%, color-mix(in oklab, var(--pencil) 25%, var(--paper)));
+  --note-rose: color-mix(in oklab, var(--redline) 26%, var(--paper));
   --radius: 0.75rem;
 }
 
@@ -24,6 +27,9 @@
   --color-primary-foreground: var(--paper);
   --color-pencil: var(--pencil);
   --color-redline: var(--redline);
+  --color-note-yellow: var(--note-yellow);
+  --color-note-peach: var(--note-peach);
+  --color-note-rose: var(--note-rose);
   --color-muted-foreground: color-mix(in oklab, var(--ink) 66%, var(--paper));
   --color-border: color-mix(in oklab, var(--grid) 45%, var(--paper));
   --radius-lg: var(--radius);

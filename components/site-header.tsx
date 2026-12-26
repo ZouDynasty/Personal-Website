@@ -24,7 +24,7 @@ export function SiteHeader() {
       </h1>
 
       <nav aria-label="Social links">
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <ul className="flex flex-wrap gap-3">
           {site.links.map((link) => {
             const external = link.href.startsWith("http");
             return (
@@ -33,7 +33,7 @@ export function SiteHeader() {
                   href={link.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noreferrer" : undefined}
-                  className="text-paper/75 underline decoration-pencil/0 decoration-2 underline-offset-4 transition-colors hover:text-paper hover:decoration-pencil focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pencil"
+                  className="inline-flex items-center rounded-lg bg-paper px-4 py-1.5 text-lg font-bold text-ink shadow-[0_3px_0_0_var(--pencil)] transition-transform hover:-translate-y-0.5 hover:-rotate-1 hover:bg-note-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pencil"
                 >
                   {link.label}
                 </a>

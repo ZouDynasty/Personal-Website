@@ -15,6 +15,9 @@ export type Interest = {
 export const site = {
   name: "Ray Zou",
   copyrightYear: 2026,
+  headshot: "/images/headshot.jpg",
+  major: "Computer Science",
+  school: "Your University",
   tagline:
     "I build software the way you'd do a proof: carefully, one step at a time, and with a lot of erasing.",
   bio: [
