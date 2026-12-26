@@ -13,11 +13,12 @@ export type Interest = {
 };
 
 export const site = {
-  name: "Ray Zou",
+  name: "Raymond Zou",
   copyrightYear: 2026,
   headshot: "/images/headshot.jpg",
-  major: "Computer Science",
-  school: "Your University",
+  major: "Computer Science, Math",
+  school: "Northwestern University",
+  year: "Junior",
   tagline:
     "I build software the way you'd do a proof: carefully, one step at a time, and with a lot of erasing.",
   bio: [
@@ -26,8 +27,8 @@ export const site = {
   ],
   skills: ["TypeScript", "Python", "Rust", "Go", "C++", "React", "Next.js", "PostgreSQL", "Linux", "PyTorch"],
   timeline: [
-    { year: "2023", title: "Started B.S. in Computer Science", place: "Your University" },
-    { year: "2024", title: "Teaching Assistant, Data Structures", place: "Your University" },
+    { year: "2023", title: "Started B.S. in Computer Science", place: "Northwestern University" },
+    { year: "2024", title: "Teaching Assistant, Data Structures", place: "Northwestern University" },
     { year: "2025", title: "Software Engineering Intern", place: "Some Company" },
     { year: "2026", title: "Undergraduate Researcher", place: "PL Research Lab" },
   ],

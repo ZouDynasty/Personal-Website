@@ -6,37 +6,47 @@ import { StickyNote } from "./sticky-note";
 import { site } from "@/lib/site";
 import { fadeUp, SectionTitle } from "./section-title";
 
+const facts = [
+  { label: "Major", value: site.major, color: "rose", rotate: -1.5 },
+  { label: "School", value: site.school, color: "peach", rotate: 1.2 },
+  { label: "Year", value: site.year, color: "yellow", rotate: -0.8 },
+] as const;
+
 export function AboutPanel() {
   return (
-    <article className="flex max-w-2xl flex-col gap-10">
+    <article className="flex max-w-3xl flex-col gap-10">
       <div className="flex flex-col gap-5">
         <SectionTitle title="About Me" />
 
-        <div className="flex flex-col items-center gap-10 pt-6 pb-4 sm:flex-row sm:items-start sm:gap-8">
-          <StickyNote color="yellow" rotate={-3} delay={0.15} className="w-56 shrink-0 pb-3">
+        <div className="flex flex-col-reverse items-center gap-10 pt-6 pb-4 sm:flex-row sm:items-center sm:gap-10">
+          <ul className="flex w-full flex-1 flex-col gap-7">
+            {facts.map((fact, i) => (
+              <li key={fact.label}>
+                <StickyNote
+                  color={fact.color}
+                  rotate={fact.rotate}
+                  delay={0.3 + i * 0.12}
+                  className="w-full px-5 py-4"
+                >
+                  <p className="text-sm font-bold tracking-wide text-primary uppercase">{fact.label}</p>
+                  <p className="text-2xl leading-snug font-bold">{fact.value}</p>
+                </StickyNote>
+              </li>
+            ))}
+          </ul>
+
+          <StickyNote color="yellow" rotate={3} delay={0.15} className="w-60 shrink-0 p-3">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <Image
                 src={site.headshot}
                 alt={`Headshot of ${site.name}`}
                 fill
-                sizes="224px"
+                sizes="240px"
                 className="object-cover object-top"
                 priority
               />
             </div>
-            <p className="pt-2 text-center text-lg font-bold">{"hi, that's me!"}</p>
           </StickyNote>
-
-          <div className="flex flex-row flex-wrap justify-center gap-8 sm:flex-col sm:pt-4">
-            <StickyNote color="rose" rotate={2.5} delay={0.3} className="w-48">
-              <p className="text-sm font-bold tracking-wide text-primary uppercase">Major</p>
-              <p className="text-xl leading-snug font-bold">{site.major}</p>
-            </StickyNote>
-            <StickyNote color="peach" rotate={-1.5} delay={0.42} className="w-48 sm:ml-10">
-              <p className="text-sm font-bold tracking-wide text-primary uppercase">School</p>
-              <p className="text-xl leading-snug font-bold">{site.school}</p>
-            </StickyNote>
-          </div>
         </div>
 
         <motion.p {...fadeUp(0)} className="pt-2 text-xl leading-relaxed text-pretty">
