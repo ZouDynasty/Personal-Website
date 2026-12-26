@@ -19,17 +19,17 @@ export function AboutPanel() {
         <SectionTitle title="About Me" />
 
         <div className="flex flex-col-reverse items-center gap-10 pt-6 pb-4 sm:flex-row sm:items-center sm:gap-10">
-          <ul className="flex w-full flex-1 flex-col gap-7">
+          <ul className="flex w-full flex-1 flex-wrap justify-center gap-x-6 gap-y-8">
             {facts.map((fact, i) => (
-              <li key={fact.label}>
+              <li key={fact.label} className={i === 2 ? "flex basis-full justify-center" : undefined}>
                 <StickyNote
                   color={fact.color}
                   rotate={fact.rotate}
                   delay={0.3 + i * 0.12}
-                  className="w-full px-5 py-4"
+                  className="flex aspect-square w-44 flex-col justify-center gap-1 px-4 py-4"
                 >
                   <p className="text-sm font-bold tracking-wide text-primary uppercase">{fact.label}</p>
-                  <p className="text-2xl leading-snug font-bold">{fact.value}</p>
+                  <p className="text-xl leading-snug font-bold text-balance">{fact.value}</p>
                 </StickyNote>
               </li>
             ))}
@@ -81,7 +81,7 @@ export function AboutPanel() {
 
       <section aria-labelledby="timeline-heading" className="flex flex-col gap-4">
         <h3 id="timeline-heading" className="text-xl font-bold text-primary">
-          So far
+          Experiences
         </h3>
         <ol className="flex flex-col gap-3">
           {site.timeline.map((item, i) => (
