@@ -1,10 +1,10 @@
 export type Project = {
   title: string;
-  year: string;
   description: string;
   stack: string[];
-  codeUrl?: string;
-  demoUrl?: string;
+  codeUrl: string;
+  demoUrl: string;
+  image?: string;
 };
 
 export type Track = {
@@ -57,22 +57,20 @@ export const site = {
       {
         title: "DJing",
         detail:
-          "I DJ at a lot of functions, reading the room and finding transitions that just click. I also run a DJ TikTok with Ethan.",
+          "I enjoy DJing at functions around campus. I also post mixes on TikTok, where I've gained over 15k followers.",
       },
       {
         title: "Chess",
-        detail: "Catch me on chess.com as floppa-stoppa. Live ratings, straight from the board:",
+        detail: "Challenge me on chess.com at @floppa-stoppa.",
       },
       {
         title: "Music Production",
-        detail: "Making beats and tracks from scratch, then overthinking the mixdown. Grab the headphones and skip through.",
+        detail: "Check out some music I've made!",
       },
     ] satisfies Interest[],
     tiktok: {
       handle: "rayandethan",
-      href: "https://www.tiktok.com/@rayandethan",
-      followers: "15k+",
-      likes: "2M+",
+      href: "https://tiktok.com/@rayandethan",
     },
     tracks: [] as Track[],
   },
@@ -85,7 +83,6 @@ export const site = {
   projects: [
     {
       title: "Lambda Lens",
-      year: "2026",
       description:
         "A step-by-step visualizer for the untyped lambda calculus. Watch beta reductions unfold as an animated syntax tree.",
       stack: ["TypeScript", "React"],
@@ -94,23 +91,22 @@ export const site = {
     },
     {
       title: "Raft Lite",
-      year: "2025",
       description:
         "A small implementation of the Raft consensus algorithm with leader election, log replication, and a chaos-testing harness.",
       stack: ["Go", "gRPC", "Docker"],
       codeUrl: "https://github.com/ZouDynasty",
+      demoUrl: "#",
     },
     {
       title: "Gradient Garden",
-      year: "2025",
       description:
         "A neural network library written from scratch with reverse-mode autodiff, used to train an MNIST classifier to 98%.",
       stack: ["Python", "NumPy"],
       codeUrl: "https://github.com/ZouDynasty",
+      demoUrl: "#",
     },
     {
       title: "Pathfinder",
-      year: "2024",
       description:
         "Interactive visualizer for BFS, Dijkstra, and A* on a drawable grid, built to help students in my sections.",
       stack: ["Next.js", "Tailwind CSS"],
@@ -119,10 +115,10 @@ export const site = {
     },
     {
       title: "tinyDB",
-      year: "2023",
       description: "A persistent key-value store backed by a B+ tree with a write-ahead log and crash recovery.",
       stack: ["Rust"],
       codeUrl: "https://github.com/ZouDynasty",
+      demoUrl: "#",
     },
   ] satisfies Project[],
 };

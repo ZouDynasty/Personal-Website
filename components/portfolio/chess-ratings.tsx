@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR from "swr";
+import { ChessModeIcon } from "./chess-icons";
 import { StickyNote } from "./sticky-note";
 
 type ChessData = {
@@ -32,8 +33,8 @@ export function ChessRatings() {
   }
 
   return (
-    <div className="flex flex-col gap-4 pt-5">
-      <dl className="flex flex-wrap gap-5" aria-busy={isLoading}>
+    <div className="flex shrink-0 flex-col gap-4 pt-5 md:pt-0">
+      <dl className="flex gap-3 sm:gap-5" aria-busy={isLoading}>
         {(data?.ratings ?? placeholders).map((r: Rating, i) => {
           const style = noteStyles[i % noteStyles.length];
           return (
@@ -42,10 +43,13 @@ export function ChessRatings() {
               color={style.color}
               rotate={style.rotate}
               delay={0.15 + i * 0.1}
-              className="flex size-32 flex-col items-center justify-center gap-0.5 text-center"
+              className="flex size-22 flex-col items-center justify-center gap-0.5 text-center sm:size-32"
             >
-              <dt className="text-xs font-bold uppercase tracking-widest">{r.label}</dt>
-              <dd className="text-3xl font-bold tabular-nums">
+              <dt className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest">
+                <ChessModeIcon mode={r.label} className="size-3.5 shrink-0 sm:size-4" />
+                {r.label}
+              </dt>
+              <dd className="text-2xl font-bold tabular-nums sm:text-3xl">
                 {r.current ?? <span className="inline-block h-8 w-16 animate-pulse rounded bg-ink/15" />}
               </dd>
               {r.best ? <dd className="text-xs">best {r.best}</dd> : null}

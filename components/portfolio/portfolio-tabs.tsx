@@ -8,7 +8,7 @@ import { ProjectsPanel } from "./projects-panel";
 
 const TABS = [
   { id: "about", label: "About Me", color: "var(--tab-about)" },
-  { id: "life", label: "Life Outside School", color: "var(--tab-life)" },
+  { id: "life", label: "Outside School", color: "var(--tab-life)" },
   { id: "projects", label: "Projects", color: "var(--tab-projects)" },
 ] as const;
 
