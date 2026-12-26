@@ -57,15 +57,15 @@ export const site = {
       {
         title: "DJing",
         detail:
-          "Catch me behind the decks at functions, reading the room and chasing transitions that just click. Ethan and I also run a DJ TikTok with over 15k followers:",
+          "I enjoy DJing at functions around campus. I also post mixes on TikTok, where I've gained over 15k followers.",
       },
       {
         title: "Chess",
-        detail: "Catch me on chess.com as floppa-stoppa. Live ratings, straight from the board:",
+        detail: "Challenge me on chess.com at @floppa-stoppa.",
       },
       {
         title: "Music Production",
-        detail: "Check out some of the music I've made!",
+        detail: "Check out some music I've made!",
       },
     ] satisfies Interest[],
     tiktok: {

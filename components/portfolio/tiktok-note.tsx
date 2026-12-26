@@ -21,20 +21,17 @@ export function TiktokNote() {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="group flex flex-col gap-3 px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          className="group flex flex-col items-center gap-3 px-3 py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
-          <span className="flex items-center gap-2">
-            <TiktokLogo className="size-7 shrink-0" />
-            <span className="text-2xl font-bold">
-              {"@"}
-              {handle}
+          <TiktokLogo className="size-12 transition-transform group-hover:-translate-y-0.5" />
+          <span className="flex items-center gap-1 text-2xl font-bold underline decoration-2 underline-offset-4">
+            {"@"}
+            {handle}
+            <span aria-hidden="true" className="text-lg no-underline">
+              {"\u2197"}
             </span>
           </span>
-          <span className="flex w-fit items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-sm font-bold text-paper transition-transform group-hover:-translate-y-0.5">
-            Watch on TikTok
-            <span aria-hidden="true">{"\u2197"}</span>
-          </span>
-          <span className="sr-only">(opens in a new tab)</span>
+          <span className="sr-only">on TikTok (opens in a new tab)</span>
         </a>
       </StickyNote>
     </div>
