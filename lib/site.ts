@@ -42,29 +42,24 @@ export const site = {
       detail: "Classified neurons from depth-electrode recordings with a linear SVM at 76.2% accuracy.",
     },
   ],
+  chess: {
+    username: "floppa-stoppa",
+  },
   life: {
     intro:
       "When I'm not in class or staring at a terminal, this is usually where you'll find me.",
     interests: [
       {
-        title: "Climbing",
-        detail: "Bouldering a few nights a week. Currently stuck on the same V5 for a month.",
-      },
-      {
-        title: "Film photography",
-        detail: "Shooting on an old 35mm camera and developing rolls at home.",
-      },
-      {
-        title: "Cooking",
-        detail: "Slowly working through a dumpling cookbook, one fold at a time.",
+        title: "DJing",
+        detail: "Building sets, reading the room, and finding transitions that just click.",
       },
       {
         title: "Chess",
-        detail: "Blitz on lunch breaks and the occasional weekend tournament.",
+        detail: "Mostly rapid and blitz online. Live ratings below, pulled from chess.com.",
       },
       {
-        title: "Running",
-        detail: "Early morning loops around campus. Training for a first half marathon.",
+        title: "Music Production",
+        detail: "Making beats and tracks from scratch, then overthinking the mixdown.",
       },
     ] satisfies Interest[],
   },

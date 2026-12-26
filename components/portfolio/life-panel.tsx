@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { site } from "@/lib/site";
 import { fadeUp, SectionTitle } from "./section-title";
+import { ChessRatings } from "./chess-ratings";
 
 export function LifePanel() {
   return (
@@ -23,6 +24,7 @@ export function LifePanel() {
           >
             <h3 className="text-2xl font-bold">{interest.title}</h3>
             <p className="leading-relaxed text-pretty text-muted-foreground">{interest.detail}</p>
+            {interest.title === "Chess" ? <ChessRatings /> : null}
           </motion.li>
         ))}
       </ul>
