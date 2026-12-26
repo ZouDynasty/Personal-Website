@@ -7,6 +7,11 @@ export type Project = {
   demoUrl?: string;
 };
 
+export type Track = {
+  title: string;
+  src: string;
+};
+
 export type Interest = {
   title: string;
   detail: string;
@@ -51,17 +56,25 @@ export const site = {
     interests: [
       {
         title: "DJing",
-        detail: "Building sets, reading the room, and finding transitions that just click.",
+        detail:
+          "I DJ at a lot of functions, reading the room and finding transitions that just click. I also run a DJ TikTok with Ethan.",
       },
       {
         title: "Chess",
-        detail: "Mostly rapid and blitz online. Live ratings below, pulled from chess.com.",
+        detail: "Catch me on chess.com as floppa-stoppa. Live ratings, straight from the board:",
       },
       {
         title: "Music Production",
-        detail: "Making beats and tracks from scratch, then overthinking the mixdown.",
+        detail: "Making beats and tracks from scratch, then overthinking the mixdown. Grab the headphones and skip through.",
       },
     ] satisfies Interest[],
+    tiktok: {
+      handle: "rayandethan",
+      href: "https://www.tiktok.com/@rayandethan",
+      followers: "15k+",
+      likes: "2M+",
+    },
+    tracks: [] as Track[],
   },
   links: [
     { label: "GitHub", href: "https://github.com/ZouDynasty" },

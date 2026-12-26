@@ -13,6 +13,8 @@
   --note-yellow: color-mix(in oklab, var(--pencil) 45%, var(--paper));
   --note-peach: color-mix(in oklab, var(--redline) 22%, color-mix(in oklab, var(--pencil) 25%, var(--paper)));
   --note-rose: color-mix(in oklab, var(--redline) 26%, var(--paper));
+  --chess-green: #81b64c;
+  --chess-light: #ebecd0;
   --radius: 0.75rem;
 }
 
@@ -30,6 +32,8 @@
   --color-note-yellow: var(--note-yellow);
   --color-note-peach: var(--note-peach);
   --color-note-rose: var(--note-rose);
+  --color-chess-green: var(--chess-green);
+  --color-chess-light: var(--chess-light);
   --color-muted-foreground: color-mix(in oklab, var(--ink) 66%, var(--paper));
   --color-border: color-mix(in oklab, var(--grid) 45%, var(--paper));
   --radius-lg: var(--radius);

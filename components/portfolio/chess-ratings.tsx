@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR from "swr";
+import { StickyNote } from "./sticky-note";
 
 type ChessData = {
   username: string;
@@ -14,6 +15,15 @@ const fetcher = async (url: string) => {
   return (await res.json()) as ChessData;
 };
 
+type Rating = { label: string; current?: number; best?: number | null };
+
+const placeholders: Rating[] = [{ label: "Rapid" }, { label: "Blitz" }, { label: "Bullet" }];
+const noteStyles = [
+  { color: "chess-green", rotate: -3 },
+  { color: "chess-light", rotate: 2 },
+  { color: "chess-green", rotate: -1.5 },
+] as const;
+
 export function ChessRatings() {
   const { data, error, isLoading } = useSWR("/api/chess", fetcher, { revalidateOnFocus: false });
 
@@ -22,31 +32,35 @@ export function ChessRatings() {
   }
 
   return (
-    <div className="flex flex-col gap-3 pt-2">
-      <dl className="flex flex-wrap gap-3" aria-busy={isLoading}>
-        {(data?.ratings ?? [{ label: "Rapid" }, { label: "Blitz" }, { label: "Bullet" }]).map((r) => (
-          <div
-            key={r.label}
-            className="flex min-w-28 flex-col items-center gap-0.5 rounded-md border-2 border-ink/15 bg-card px-4 py-2"
-          >
-            <dt className="text-xs font-bold uppercase tracking-widest text-accent">{r.label}</dt>
-            <dd className="text-2xl font-bold tabular-nums">
-              {"current" in r ? r.current : <span className="inline-block h-7 w-14 animate-pulse rounded bg-ink/10" />}
-            </dd>
-            {"best" in r && r.best ? (
-              <dd className="text-xs text-muted-foreground">best {r.best}</dd>
-            ) : null}
-          </div>
-        ))}
+    <div className="flex flex-col gap-4 pt-5">
+      <dl className="flex flex-wrap gap-5" aria-busy={isLoading}>
+        {(data?.ratings ?? placeholders).map((r: Rating, i) => {
+          const style = noteStyles[i % noteStyles.length];
+          return (
+            <StickyNote
+              key={r.label}
+              color={style.color}
+              rotate={style.rotate}
+              delay={0.15 + i * 0.1}
+              className="flex size-32 flex-col items-center justify-center gap-0.5 text-center"
+            >
+              <dt className="text-xs font-bold uppercase tracking-widest">{r.label}</dt>
+              <dd className="text-3xl font-bold tabular-nums">
+                {r.current ?? <span className="inline-block h-8 w-16 animate-pulse rounded bg-ink/15" />}
+              </dd>
+              {r.best ? <dd className="text-xs">best {r.best}</dd> : null}
+            </StickyNote>
+          );
+        })}
       </dl>
       {data ? (
         <a
           href={data.profileUrl}
           target="_blank"
           rel="noreferrer"
-          className="w-fit text-sm font-bold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+          className="w-fit text-sm font-bold underline decoration-chess-green decoration-2 underline-offset-4 hover:text-accent"
         >
-          {"@"}
+          {"Challenge @"}
           {data.username} on chess.com
         </a>
       ) : null}

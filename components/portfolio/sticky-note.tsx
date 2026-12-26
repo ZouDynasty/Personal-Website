@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 type StickyNoteProps = {
   children: ReactNode;
-  color: "yellow" | "peach" | "rose";
+  color: keyof typeof colorClass;
   rotate: number;
   delay: number;
   className?: string;
@@ -15,6 +15,8 @@ const colorClass = {
   yellow: "bg-note-yellow",
   peach: "bg-note-peach",
   rose: "bg-note-rose",
+  "chess-green": "bg-chess-green",
+  "chess-light": "bg-chess-light",
 } as const;
 
 export function StickyNote({ children, color, rotate, delay, className = "" }: StickyNoteProps) {
