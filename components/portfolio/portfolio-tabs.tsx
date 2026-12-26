@@ -3,11 +3,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useSyncExternalStore, type KeyboardEvent } from "react";
 import { AboutPanel } from "./about-panel";
+import { LifePanel } from "./life-panel";
 import { ProjectsPanel } from "./projects-panel";
 
 const TABS = [
-  { id: "about", label: "About me" },
-  { id: "projects", label: "Projects" },
+  { id: "about", label: "About Me", color: "var(--tab-about)" },
+  { id: "life", label: "Life Outside School", color: "var(--tab-life)" },
+  { id: "projects", label: "Projects", color: "var(--tab-projects)" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -17,13 +19,14 @@ const subscribeToHash = (callback: () => void) => {
   return () => window.removeEventListener("hashchange", callback);
 };
 
+function resolveTab(hash: string): TabId {
+  return TABS.find((tab) => `#${tab.id}` === hash)?.id ?? "about";
+}
+
 export function PortfolioTabs() {
-  const hash = useSyncExternalStore(
-    subscribeToHash,
-    () => window.location.hash,
-    () => "",
-  );
-  const active: TabId = hash === "#projects" ? "projects" : "about";
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => "");
+  const active = resolveTab(hash);
+  const activeTab = TABS.find((tab) => tab.id === active) ?? TABS[0];
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const select = (id: TabId) => {
@@ -42,12 +45,22 @@ export function PortfolioTabs() {
   };
 
   return (
-    <div className="flex flex-col">
-      <div role="tablist" aria-label="Portfolio sections" onKeyDown={onKeyDown} className="flex gap-1 pl-4 sm:pl-8">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="flex flex-col"
+    >
+      <div
+        role="tablist"
+        aria-label="Portfolio sections"
+        onKeyDown={onKeyDown}
+        className="flex items-end gap-1 pl-3 sm:gap-2 sm:pl-6"
+      >
         {TABS.map((tab, index) => {
           const isActive = tab.id === active;
           return (
-            <button
+            <motion.button
               key={tab.id}
               ref={(node) => {
                 tabRefs.current[index] = node;
@@ -59,47 +72,52 @@ export function PortfolioTabs() {
               aria-controls={`panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
               onClick={() => select(tab.id)}
-              className={`relative rounded-t-lg px-5 pt-2 pb-1 font-hand text-2xl font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pencil sm:px-7 sm:text-3xl ${
-                isActive ? "text-ink" : "bg-ink/5 text-ink/70 hover:bg-ink/10 hover:text-ink"
+              initial={{ y: 40 }}
+              animate={{ y: isActive ? 0 : 8 }}
+              whileHover={isActive ? undefined : { y: 2 }}
+              transition={{ type: "spring", stiffness: 420, damping: 28, delay: isActive ? 0 : 0 }}
+              style={{ backgroundColor: tab.color }}
+              className={`relative rounded-t-xl px-3 pt-2 pb-3 text-base leading-tight font-bold text-ink shadow-[0_-2px_6px_rgb(0_0_0/0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pencil sm:px-6 sm:text-xl ${
+                isActive ? "z-10" : "opacity-85 hover:opacity-100"
               }`}
             >
-              {isActive && (
-                <motion.span
-                  layoutId="active-tab"
-                  className="absolute inset-0 rounded-t-lg bg-paper"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                />
-              )}
-              <span className="relative">{tab.label}</span>
-            </button>
+              {tab.label}
+            </motion.button>
           );
         })}
       </div>
 
-      <div
-        data-no-compass
-        className="relative min-h-[36rem] overflow-hidden rounded-lg bg-paper text-ink shadow-[0_14px_30px_-14px_rgb(35_38_34/0.35)] ring-1 ring-ink/15"
-      >
-        <div aria-hidden="true" className="absolute inset-y-0 left-6 w-px bg-redline/60 sm:left-12" />
-        <div className="py-10 pr-5 pl-10 sm:pr-10 sm:pl-20">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={active}
-              id={`panel-${active}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${active}`}
-              tabIndex={0}
-              initial={{ opacity: 0, x: 24, rotate: 0.4 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              exit={{ opacity: 0, x: -24, rotate: -0.4 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="focus-visible:outline-none"
-            >
-              {active === "about" ? <AboutPanel /> : <ProjectsPanel />}
-            </motion.div>
-          </AnimatePresence>
+      <div className="relative -mt-2 overflow-hidden rounded-lg shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)]">
+        <motion.div
+          aria-hidden="true"
+          animate={{ backgroundColor: activeTab.color }}
+          transition={{ duration: 0.35 }}
+          className="h-3"
+        />
+        <div className="graph-paper relative min-h-[34rem] text-ink">
+          <div aria-hidden="true" className="absolute inset-y-0 left-6 w-px bg-redline/50 sm:left-12" />
+          <div className="py-10 pr-5 pl-10 sm:pr-12 sm:pl-20">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active}
+                id={`panel-${active}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${active}`}
+                tabIndex={0}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="focus-visible:outline-none"
+              >
+                {active === "about" && <AboutPanel />}
+                {active === "life" && <LifePanel />}
+                {active === "projects" && <ProjectsPanel />}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
