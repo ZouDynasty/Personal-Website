@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Patrick_Hand } from "next/font/google";
+import { Kalam } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const patrick = Patrick_Hand({
-  weight: "400",
-  variable: "--font-patrick",
+const kalam = Kalam({
+  variable: "--font-kalam",
   subsets: ["latin"],
+  weight: ["300", "400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${patrick.variable} bg-background antialiased`}>
+    <html lang="en" className={`${kalam.variable} bg-background antialiased`}>
       <body className="min-h-dvh bg-background font-sans text-lg text-foreground">{children}</body>
     </html>
   );
