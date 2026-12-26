@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Architects_Daughter } from "next/font/google";
+import { Patrick_Hand } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const architects = Architects_Daughter({
+const patrick = Patrick_Hand({
   weight: "400",
-  variable: "--font-architects",
+  variable: "--font-patrick",
   subsets: ["latin"],
 });
 
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${architects.variable} bg-background antialiased`}>
+    <html lang="en" className={`${patrick.variable} bg-background antialiased`}>
       <body className="min-h-dvh bg-background font-sans text-lg text-foreground">{children}</body>
     </html>
   );
