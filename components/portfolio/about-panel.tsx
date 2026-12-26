@@ -18,30 +18,30 @@ export function AboutPanel() {
       <div className="flex flex-col gap-5">
         <SectionTitle title="About Me" />
 
-        <div className="flex flex-col-reverse items-center gap-10 pt-6 pb-4 sm:flex-row sm:items-center sm:gap-10">
-          <ul className="flex w-full flex-1 flex-wrap justify-center gap-x-6 gap-y-8">
+        <div className="flex flex-col-reverse items-center gap-10 pt-6 pb-4 md:flex-row md:gap-8">
+          <ul className="flex w-full flex-1 flex-wrap justify-center gap-5 md:flex-nowrap">
             {facts.map((fact, i) => (
-              <li key={fact.label} className={i === 2 ? "flex basis-full justify-center" : undefined}>
+              <li key={fact.label} className="w-36 md:w-auto md:min-w-0 md:flex-1">
                 <StickyNote
                   color={fact.color}
                   rotate={fact.rotate}
                   delay={0.3 + i * 0.12}
-                  className="flex aspect-square w-44 flex-col justify-center gap-1 px-4 py-4"
+                  className="flex aspect-square w-full flex-col items-center justify-center gap-1 px-3 py-4 text-center"
                 >
                   <p className="text-sm font-bold tracking-wide text-primary uppercase">{fact.label}</p>
-                  <p className="text-xl leading-snug font-bold text-balance">{fact.value}</p>
+                  <p className="text-lg leading-snug font-bold text-balance">{fact.value}</p>
                 </StickyNote>
               </li>
             ))}
           </ul>
 
-          <StickyNote color="yellow" rotate={3} delay={0.15} className="w-60 shrink-0 p-3">
+          <StickyNote color="yellow" rotate={3} delay={0.15} className="w-52 shrink-0 p-3">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <Image
                 src={site.headshot}
                 alt={`Headshot of ${site.name}`}
                 fill
-                sizes="240px"
+                sizes="208px"
                 className="object-cover object-top"
                 priority
               />
