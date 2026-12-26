@@ -120,7 +120,7 @@ export function MusicPlayer() {
             <span className="tabular-nums">{hasTracks ? `${index + 1} / ${count}` : "0 / 0"}</span>
           </div>
           <div className="flex h-7 items-center gap-2">
-            <p className="flex-1 truncate font-bold" aria-live="polite">
+            <p className="min-w-0 flex-1 truncate text-sm font-bold" aria-live="polite">
               {track ? track.title : "Tracks coming soon"}
             </p>
             <div className="flex h-5 items-end gap-0.5" aria-hidden="true">
