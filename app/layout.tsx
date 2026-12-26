@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Shantell_Sans } from "next/font/google";
+import { Architects_Daughter } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const shantell = Shantell_Sans({
-  variable: "--font-shantell",
+const architects = Architects_Daughter({
+  weight: "400",
+  variable: "--font-architects",
   subsets: ["latin"],
 });
 
@@ -19,7 +20,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${shantell.variable} bg-background antialiased`}>
+    <html lang="en" className={`${architects.variable} bg-background antialiased`}>
       <body className="min-h-dvh bg-background font-sans text-lg text-foreground">{children}</body>
     </html>
   );

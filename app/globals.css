@@ -37,8 +37,8 @@
   --color-muted-foreground: color-mix(in oklab, var(--ink) 66%, var(--paper));
   --color-border: color-mix(in oklab, var(--grid) 45%, var(--paper));
   --radius-lg: var(--radius);
-  --font-sans: var(--font-shantell), "Comic Sans MS", cursive;
-  --font-hand: var(--font-shantell), "Comic Sans MS", cursive;
+  --font-sans: var(--font-architects), "Comic Sans MS", cursive;
+  --font-hand: var(--font-architects), "Comic Sans MS", cursive;
 }
 
 .graph-paper {
