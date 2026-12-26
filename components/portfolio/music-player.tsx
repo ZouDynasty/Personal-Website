@@ -107,7 +107,7 @@ export function MusicPlayer() {
   };
 
   return (
-    <div className="flex items-end pt-5">
+    <div className="flex shrink-0 items-end pt-5 md:pt-0">
       <motion.div
         initial={{ opacity: 0, y: 16, rotate: -2 }}
         animate={{ opacity: 1, y: 0, rotate: -2 }}

@@ -65,12 +65,12 @@ export const site = {
       },
       {
         title: "Music Production",
-        detail: "Making beats and tracks from scratch, then overthinking the mixdown. Grab the headphones and skip through.",
+        detail: "Check out some of the music I've made!",
       },
     ] satisfies Interest[],
     tiktok: {
       handle: "rayandethan",
-      href: "https://www.tiktok.com/@rayandethan",
+      href: "https://tiktok.com/@rayandethan",
       followers: "15k+",
       likes: "2M+",
     },

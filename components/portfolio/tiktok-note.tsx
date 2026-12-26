@@ -7,7 +7,7 @@ export function TiktokNote() {
   const { handle, href, followers, likes } = site.life.tiktok;
 
   return (
-    <div className="pt-5">
+    <div className="shrink-0 pt-5 md:pt-0">
       <StickyNote color="rose" rotate={-2} delay={0.15} className="w-fit">
         <a
           href={href}
@@ -30,7 +30,10 @@ export function TiktokNote() {
               <span className="text-sm">likes</span>
             </span>
           </span>
-          <span className="text-sm font-bold underline decoration-2 underline-offset-4">Watch the sets</span>
+          <span className="text-sm font-bold underline decoration-2 underline-offset-4">
+            {"tiktok.com/@"}
+            {handle}
+          </span>
         </a>
       </StickyNote>
     </div>
