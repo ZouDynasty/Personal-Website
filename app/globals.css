@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f8f3;
+  --grid: #9aa096;
+  --ink: #232622;
+  --pencil: #e0a526;
+  --redline: #c4412a;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-primary: var(--redline);
+  --color-grid: var(--grid);
+  --color-primary-foreground: var(--paper);
+  --color-pencil: var(--pencil);
+  --color-redline: var(--redline);
+  --color-muted-foreground: color-mix(in oklab, var(--ink) 68%, var(--paper));
+  --color-border: color-mix(in oklab, var(--grid) 45%, var(--paper));
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-jetbrains), ui-monospace, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+body {
+  color: var(--ink);
+}
+
+.graph-paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--grid) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--grid) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in oklab, var(--grid) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--grid) 16%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.drafting-sheet {
+  background-color: color-mix(in oklab, var(--grid) 14%, var(--paper));
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--grid) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--grid) 30%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.plot-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--grid) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--grid) 22%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes draw-loop {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  55% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes fade-away {
+  0%, 65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes spin-around {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes scribble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(6px, -3px) rotate(-2deg); }
+  50% { transform: translate(12px, 2px) rotate(1deg); }
+  75% { transform: translate(6px, 3px) rotate(-1deg); }
+}
+
+.draw-once {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s ease-out 0.4s forwards;
+}
+
+.draw-loop {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-loop 4.5s ease-in-out infinite;
+}
+
+.compass-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 6s linear infinite;
+}
+
+.compass-arm {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: spin-around 6s linear infinite;
+}
+
+.click-circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.8s ease-out forwards;
+}
+
+.fade-away {
+  animation: fade-away 2.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.animate-scribble {
+  animation: scribble 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-once,
+  .draw-loop,
+  .compass-trace,
+  .click-circle {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .compass-arm,
+  .animate-float,
+  .animate-scribble {
+    animation: none;
+  }
+}
